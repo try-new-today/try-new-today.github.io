@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f3eb">
+  <title>Pazhanguli — A handful of tradition</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">✺</span> pazhanguli<span class="brand-dot">.</span></a>
+    <span class="header-note">A LITTLE PLAY. A LOT OF TRADITION.</span>
+    <button class="text-button" id="rules-open">How to play <span aria-hidden="true">↗</span></button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span></span> THE TIMELESS SEED GAME</div>
+      <h1>A handful of seeds.<br>A world of <em>possibilities.</em></h1>
+      <p>An old favourite, a new way to play. Gather a friend,<br class="desktop-break"> take a seat, and let the seeds tell their story.</p>
+      <div class="game-tags"><span>2 players · same device</span><span>14 pits</span><span>70 tamarind seeds</span></div>
+    </section>
+
+    <section class="game-area" aria-label="Pazhanguli game">
+      <div class="game-toolbar">
+        <div class="live-label"><span></span> YOUR GAME TABLE</div>
+        <div class="toolbar-actions">
+          <div class="speed-control">
+            <label for="seed-delay">Seed delay</label>
+            <input type="range" id="seed-delay" min="100" max="2000" step="100" value="600" aria-describedby="delay-value">
+            <output id="delay-value" for="seed-delay">0.6 s</output>
+          </div>
+          <button id="undo" class="text-button" disabled>↶ Undo</button>
+          <button id="new-game" class="text-button">↻ New game</button>
+        </div>
+      </div>
+
+      <div class="table-layout">
+        <aside class="player-card player-one" id="player-0">
+          <div class="player-icon" aria-hidden="true">01</div>
+          <h2>Player one</h2>
+          <span class="side-label">BOTTOM ROW</span>
+          <div class="score" id="score-0">0</div>
+          <span class="score-label">seeds collected</span>
+          <div class="player-status" id="player-status-0">Your turn</div>
+        </aside>
+
+        <div class="board-area">
+          <div class="row-label top-label"><span class="player-color two"></span> PLAYER TWO <span class="direction">SOW ←</span></div>
+          <div class="board" id="board" aria-label="Wooden board with two rows of seven pits">
+            <div class="board-end" aria-hidden="true"><span>❋</span><div class="storage" id="store-1"></div><span>❋</span></div>
+            <div class="pit-grid" id="pit-grid"></div>
+            <div class="board-end" aria-hidden="true"><span>❋</span><div class="storage" id="store-0"></div><span>❋</span></div>
+          </div>
+          <div class="row-label bottom-label"><span class="player-color one"></span> PLAYER ONE <span class="direction">SOW →</span></div>
+          <div class="turn-message" id="turn-message" role="status" aria-live="polite"></div>
+          <p class="board-hint" id="board-hint">Choose a highlighted pit on your side to start sowing.</p>
+        </div>
+
+        <aside class="player-card player-two" id="player-1">
+          <div class="player-icon" aria-hidden="true">02</div>
+          <h2>Player two</h2>
+          <span class="side-label">TOP ROW</span>
+          <div class="score" id="score-1">0</div>
+          <span class="score-label">seeds collected</span>
+          <div class="player-status" id="player-status-1">Waiting</div>
+        </aside>
+      </div>
+
+      <div class="table-footer"><span><span class="tiny-seed" aria-hidden="true"></span> Every seed counts.</span><span id="remaining">70 seeds on the board</span></div>
+    </section>
+
+    <section class="below-board">
+      <div class="small-guide">
+        <div class="section-label">THE RHYTHM OF THE GAME</div>
+        <div class="guide-steps">
+          <div><span class="step-number">01</span><h3>Scoop & sow</h3><p>Pick a pit on your side. Drop its seeds one by one, counterclockwise.</p></div>
+          <div><span class="step-number">02</span><h3>Keep it moving</h3><p>If the next pit has seeds, scoop them up and continue sowing.</p></div>
+          <div><span class="step-number">03</span><h3>Find your harvest</h3><p>An empty next pit ends your turn. Collect the seeds in the pit just beyond it.</p></div>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="section-label">AT THE TABLE <span>MOVE LOG</span></div>
+        <ol id="move-log"><li class="empty-log">A fresh board. A new story.<br>Your first move is waiting.</li></ol>
+      </div>
+    </section>
+    <footer class="site-footer"><span>Rooted in tradition. Made for togetherness.</span><span>PAZHANGULI <span aria-hidden="true">✺</span></span></footer>
+  </main>
+
+  <dialog id="rules-dialog" aria-labelledby="rules-title">
+    <div class="dialog-heading"><span class="eyebrow">WELCOME TO THE TABLE</span><button id="rules-close" class="close-button" aria-label="Close rules">×</button></div>
+    <h2 id="rules-title">How to play</h2>
+    <p>Two players. Seven pits each. Five tamarind seeds in every pit.</p>
+    <ol>
+      <li><strong>Choose your pit.</strong> Player one uses the bottom row; player two uses the top. Choose any nonempty pit on your side.</li>
+      <li><strong>Sow counterclockwise.</strong> Scoop all its seeds and drop one in each following pit: right along the bottom, then left along the top. The end trays hold scores, not sowing pits.</li>
+      <li><strong>Continue from the next pit.</strong> After your last seed drops, look at the following pit. If it contains seeds, scoop all of them and keep going.</li>
+      <li><strong>Capture beyond an empty pit.</strong> If the following pit is empty, collect every seed from the pit after that, if any. Your turn ends.</li>
+      <li><strong>Take turns.</strong> A player with an empty side is skipped. The round ends when one seed remains (or the board is empty). The last seed stays on the board and is not counted for either player. The higher captured-seed score wins; equal scores are a draw.</li>
+    </ol>
+    <p class="dialog-note">The numbers show how many seeds are in each pit. Adjust Seed delay from 0.1 to 2 seconds per drop; move the slider right for slower sowing, even during a turn. You can also undo a completed turn. Reduced-motion preferences skip animation delays.</p>
+    <button class="primary-button" id="rules-play">Let's play</button>
+  </dialog>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">A fresh start?</h2><p>This will clear both scores and put five seeds back in every pit.</p>
+    <div class="dialog-actions"><button class="text-button" id="reset-cancel">Keep playing</button><button class="primary-button" id="reset-confirm">Start new game</button></div>
+  </dialog>
+</body>
+</html>
